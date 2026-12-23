@@ -1,0 +1,43 @@
+---
+import { EVENT_DATE_TEXT, AFTER_SUBMIT_LINK } from '../config';
+const { id } = Astro.props;
+---
+
+<div data-lead-wrap>
+  <form data-lead novalidate class="space-y-4">
+    <div>
+      <label for={`${id}-name`} class="mb-1 block text-sm font-semibold text-ink">Họ và tên</label>
+      <input id={`${id}-name`} name="name" class="field" autocomplete="name" placeholder="Nguyễn Văn A" required />
+    </div>
+    <div>
+      <label for={`${id}-phone`} class="mb-1 block text-sm font-semibold text-ink">Số điện thoại</label>
+      <input id={`${id}-phone`} name="phone" type="tel" inputmode="tel" class="field" autocomplete="tel" placeholder="0912 345 678" required />
+    </div>
+    <div>
+      <label for={`${id}-exp`} class="mb-1 block text-sm font-semibold text-ink">Anh chị đã từng đầu tư chứng khoán, coin hay forex?</label>
+      <select id={`${id}-exp`} name="experience" class="field">
+        <option value="Chưa từng">Chưa từng</option>
+        <option value="Chứng khoán">Chứng khoán</option>
+        <option value="Coin / Crypto">Coin / Crypto</option>
+        <option value="Forex">Forex</option>
+        <option value="Nhiều kênh">Nhiều kênh</option>
+      </select>
+    </div>
+    <!-- bẫy bot: người thật không thấy ô này -->
+    <input name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+    <p data-error class="hidden text-sm font-medium text-red-700" role="alert"></p>
+    <button type="submit" class="btn w-full px-6 py-3.5 text-base">Đăng ký tham gia ngay</button>
+    <p class="text-center text-xs text-mute">Thông tin của bạn chỉ dùng để gửi link tham gia buổi học.</p>
+  </form>
+
+  <div data-thanks class="hidden py-4 text-center">
+    <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-sand text-ink">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+    </div>
+    <h3 class="mt-4 text-2xl">Đăng ký thành công</h3>
+    <p class="mt-2">Cảm ơn bạn đã đăng ký. Chúng tôi sẽ liên hệ và gửi link Zoom trước buổi học {EVENT_DATE_TEXT}.</p>
+    {AFTER_SUBMIT_LINK && (
+      <a href={AFTER_SUBMIT_LINK} target="_blank" rel="noopener" class="btn mt-5 px-6 py-3">Vào nhóm nhận link Zoom</a>
+    )}
+  </div>
+</div>
