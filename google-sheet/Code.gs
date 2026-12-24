@@ -9,6 +9,9 @@
  *    - Ai có quyền truy cập: Bất kỳ ai
  * 4. Sao chép link Web App, dán vào SHEET_ENDPOINT trong src/config.ts.
  */
+// Muốn nhận email mỗi khi có người đăng ký thì điền địa chỉ vào đây, ví dụ 'ten@gmail.com'. Để trống là không gửi.
+var NOTIFY_EMAIL = '';
+
 var HEADERS = ['Thời gian', 'Họ và tên', 'Số điện thoại', 'Kinh nghiệm đầu tư', 'Nguồn', 'Chiến dịch', 'Trang'];
 
 function doPost(e) {
@@ -27,6 +30,13 @@ function doPost(e) {
       clean(p.utm_campaign),
       clean(p.page),
     ]);
+    if (NOTIFY_EMAIL) {
+      MailApp.sendEmail(
+        NOTIFY_EMAIL,
+        'Đăng ký mới: ' + clean(p.name),
+        'Họ tên: ' + clean(p.name) + '\nSố điện thoại: ' + clean(p.phone) + '\nKinh nghiệm: ' + clean(p.experience) + '\nNguồn: ' + clean(p.utm_source)
+      );
+    }
     return json({ ok: true });
   } catch (err) {
     return json({ ok: false, error: String(err) });

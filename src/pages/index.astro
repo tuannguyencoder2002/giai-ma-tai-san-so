@@ -1,6 +1,11 @@
 ---
 import '../styles/global.css';
 import LeadForm from '../components/LeadForm.astro';
+import heroBg from '../assets/hero-bg.jpg';
+import ctaBg from '../assets/cta-bg.jpg';
+import imgFink from '../assets/people/larry-fink.jpg';
+import imgGriffin from '../assets/people/ken-griffin.jpg';
+import imgJones from '../assets/people/paul-tudor-jones.jpg';
 import { SHEET_ENDPOINT, EVENT_START, EVENT_DATE_TEXT } from '../config';
 
 const reasons = [
@@ -65,6 +70,37 @@ const bio = [
   'Tôi tin rằng Tài sản số sẽ là một trong những xu hướng quan trọng của nền kinh tế tương lai, đồng thời mở ra những cơ hội đáng để chúng ta nghiêm túc tìm hiểu và chuẩn bị ngay từ hôm nay.',
 ];
 
+// Chỉ dùng câu nói có nguồn kiểm chứng được; giữ nguyên văn tiếng Anh bên dưới bản dịch.
+const quotes = [
+  {
+    vi: 'Thế hệ tiếp theo của thị trường, thế hệ tiếp theo của chứng khoán, sẽ là token hóa chứng khoán.',
+    en: 'The next generation for markets, the next generation for securities, will be tokenization of securities.',
+    name: 'Larry Fink',
+    img: imgFink,
+    pos: 'object-top',
+    role: 'Chủ tịch kiêm CEO BlackRock',
+    source: 'New York Times DealBook Summit, 11/2022',
+  },
+  {
+    vi: 'Crypto là một trong những câu chuyện lớn của ngành tài chính trong 15 năm qua.',
+    en: 'Crypto has been one of the great stories in finance over the course of the last 15 years.',
+    name: 'Ken Griffin',
+    img: imgGriffin,
+    pos: 'object-top',
+    role: 'Nhà sáng lập, CEO Citadel',
+    source: 'Phỏng vấn Bloomberg, 3/2022',
+  },
+  {
+    vi: 'Thật khó để không muốn nắm giữ crypto, bởi lượng chất xám đang đổ vào lĩnh vực này.',
+    en: "It's hard to not want to be long on crypto because of the intellectual capital that's going into that space.",
+    name: 'Paul Tudor Jones',
+    img: imgJones,
+    pos: 'object-top',
+    role: 'Nhà sáng lập Tudor Investment',
+    source: 'CNBC Squawk Box, 5/2022',
+  },
+];
+
 const title = 'Giải mã đầu tư Tài sản số – Buổi chia sẻ Zoom online miễn phí';
 const desc = '2 buổi học trực tuyến qua Zoom, hoàn toàn miễn phí, cùng chuyên gia Trần Đăng Dũng. ' + EVENT_DATE_TEXT + '.';
 ---
@@ -90,7 +126,9 @@ const desc = '2 buổi học trực tuyến qua Zoom, hoàn toàn miễn phí, c
   </head>
   <body data-endpoint={SHEET_ENDPOINT} data-start={EVENT_START} class="pb-20 md:pb-0">
     <!-- Hero -->
-    <section id="top" class="bg-royal overflow-hidden">
+    <section id="top" class="bg-royal no-pattern overflow-hidden">
+      <img src={heroBg.src} alt="" aria-hidden="true" class="pointer-events-none absolute inset-0 -z-[3] h-full w-full scale-[1.02] object-cover object-[50%_40%] blur-[1px]" />
+      <div class="hero-tint pointer-events-none absolute inset-0 -z-[2]"></div>
       <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 py-12 md:py-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
         <div>
           <p class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[0.7rem] font-bold tracking-[0.08em] uppercase sm:text-sm sm:tracking-[0.1em]">
@@ -276,7 +314,20 @@ const desc = '2 buổi học trực tuyến qua Zoom, hoàn toàn miễn phí, c
         <h2 class="reveal display gold text-center text-[2.1rem] sm:text-[2.9rem]">Các tỉ phú nói gì về thị trường Crypto</h2>
         <div class="rule mx-auto mt-5"></div>
         <div class="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {[1, 2, 3].map(() => <div class="placeholder reveal aspect-[4/3]">Ảnh trích dẫn</div>)}
+          {quotes.map((q) => (
+            <figure class="panel reveal flex flex-col overflow-hidden">
+              <img src={q.img.src} alt={q.name} loading="lazy" class={`aspect-square w-full object-cover ${q.pos}`} />
+              <figcaption class="border-b border-white/15 bg-[#0a2a66]/70 px-6 py-3">
+                <div class="display text-2xl text-gold">{q.name}</div>
+                <div class="text-sm font-semibold">{q.role}</div>
+              </figcaption>
+              <div class="flex flex-1 flex-col px-6 pt-4 pb-6">
+                <span class="gold font-serif text-6xl leading-[0.7] font-bold" aria-hidden="true">“</span>
+                <blockquote class="text-lg leading-snug font-bold">{q.vi}</blockquote>
+                <p class="mt-3 text-sm text-sky italic" lang="en">“{q.en}”</p>
+              </div>
+            </figure>
+          ))}
         </div>
       </div>
     </section>
@@ -293,7 +344,9 @@ const desc = '2 buổi học trực tuyến qua Zoom, hoàn toàn miễn phí, c
     </section>
 
     <!-- Đăng ký -->
-    <section id="dang-ky" class="bg-royal">
+    <section id="dang-ky" class="bg-royal no-pattern overflow-hidden">
+      <img src={ctaBg.src} alt="" aria-hidden="true" loading="lazy" class="pointer-events-none absolute inset-0 -z-[3] h-full w-full scale-[1.02] object-cover object-[50%_53%] blur-[1px]" />
+      <div class="hero-tint pointer-events-none absolute inset-0 -z-[2]"></div>
       <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 md:py-20 lg:grid-cols-2">
         <div class="reveal text-center lg:text-left">
           <h2 class="display gold text-[2.1rem] sm:text-[2.9rem]">Đăng ký tham gia ngay</h2>
@@ -321,6 +374,7 @@ const desc = '2 buổi học trực tuyến qua Zoom, hoàn toàn miễn phí, c
           quả trong quá khứ không đảm bảo lợi nhuận trong tương lai.
         </p>
         <p class="mt-3">© 2026 Giải mã đầu tư Tài sản số</p>
+        <p class="mt-2 text-[11px] text-sky/60">Ảnh: Larry Fink — Kena Betancur/European Commission (CC BY 4.0); Ken Griffin — Paul Elledge (CC BY-SA 4.0); Paul Tudor Jones — U.S. Department of the Interior (phạm vi công cộng). Nguồn: Wikimedia Commons.</p>
       </div>
     </footer>
 

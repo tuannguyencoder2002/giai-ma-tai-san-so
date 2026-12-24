@@ -208,3 +208,13 @@ button:focus-visible {
     scroll-behavior: auto;
   }
 }
+
+/* Lớp phủ xanh trên ảnh nền hero: đậm bên trái cho chữ dễ đọc, nhạt dần sang phải để thấy ảnh */
+.hero-tint {
+  background:
+    linear-gradient(180deg, rgba(6, 27, 71, 0.25) 0%, transparent 30%, rgba(6, 27, 71, 0.55) 100%),
+    linear-gradient(90deg, rgba(7, 33, 92, 0.95) 0%, rgba(9, 46, 120, 0.88) 42%, rgba(13, 66, 160, 0.68) 100%);
+}
+.no-pattern::before {
+  display: none;
+}
