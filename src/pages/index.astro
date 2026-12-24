@@ -129,13 +129,13 @@ const desc = '2 buổi học trực tuyến qua Zoom, hoàn toàn miễn phí, c
     <section id="top" class="bg-royal no-pattern overflow-hidden">
       <img src={heroBg.src} alt="" aria-hidden="true" class="pointer-events-none absolute inset-0 -z-[3] h-full w-full scale-[1.02] object-cover object-[50%_40%] blur-[1px]" />
       <div class="hero-tint pointer-events-none absolute inset-0 -z-[2]"></div>
-      <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 py-12 md:py-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
+      <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 py-10 md:grid-cols-[1.2fr_0.8fr] md:gap-8 md:py-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
         <div>
-          <p class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[0.7rem] font-bold tracking-[0.08em] uppercase sm:text-sm sm:tracking-[0.1em]">
+          <p class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[0.62rem] font-bold tracking-[0.06em] uppercase min-[360px]:text-[0.7rem] min-[360px]:tracking-[0.08em] sm:text-sm sm:tracking-[0.1em]">
             <span class="h-1.5 w-1.5 rounded-full bg-gold"></span>
             Buổi chia sẻ Zoom online miễn phí
           </p>
-          <h1 class="display gold mt-5 text-[2.9rem] sm:text-6xl lg:text-[4.4rem]">Giải mã đầu tư<br />tài sản số</h1>
+          <h1 class="display gold mt-5 text-[2.15rem] min-[360px]:text-[2.5rem] min-[380px]:text-[2.9rem] sm:text-6xl md:text-[3.3rem] lg:text-[4.4rem]">Giải mã đầu tư<br />tài sản số</h1>
           <p class="mt-4 text-xl font-bold sm:text-2xl">Cơ hội đón đầu làn sóng tăng trưởng mới</p>
           <div class="rule mt-5"></div>
           <p class="mt-5 max-w-xl text-lg text-sky">
@@ -172,7 +172,7 @@ const desc = '2 buổi học trực tuyến qua Zoom, hoàn toàn miễn phí, c
         </div>
 
         <!-- Ảnh chuyên gia + đếm ngược -->
-        <div class="relative mx-auto w-full max-w-[340px]">
+        <div class="relative mx-auto w-full max-w-[280px] sm:max-w-[340px]">
           <svg class="coin -top-5 -left-7 hidden sm:block" style="--r:-24deg" width="64" height="64" viewBox="0 0 100 100" aria-hidden="true">
             <defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1a6" /><stop offset=".5" stop-color="#f5bd22" /><stop offset="1" stop-color="#b97d05" /></linearGradient></defs>
             <circle cx="50" cy="50" r="46" fill="url(#cg)" /><circle cx="50" cy="50" r="36" fill="none" stroke="#a36c00" stroke-opacity=".55" stroke-width="3" />
@@ -269,7 +269,7 @@ const desc = '2 buổi học trực tuyến qua Zoom, hoàn toàn miễn phí, c
 
     <!-- Chuyên gia -->
     <section class="bg-deep">
-      <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 md:py-20 lg:grid-cols-[1.15fr_0.85fr]">
+      <div class="mx-auto grid max-w-6xl items-center gap-8 px-5 py-14 md:grid-cols-[1.15fr_0.85fr] md:gap-10 md:py-20">
         <div class="reveal">
           <p class="text-xs font-semibold tracking-[0.12em] text-sky uppercase">Người trực tiếp đào tạo</p>
           <h2 class="display gold mt-1 text-4xl sm:text-5xl">Chuyên gia Trần Đăng Dũng</h2>
@@ -281,7 +281,7 @@ const desc = '2 buổi học trực tuyến qua Zoom, hoàn toàn miễn phí, c
           </div>
           <a href="#dang-ky" class="btn mt-7 px-9">Tham gia MIỄN PHÍ ngay</a>
         </div>
-        <div class="placeholder reveal mx-auto aspect-[4/5] w-full max-w-sm">Ảnh chuyên gia</div>
+        <div class="placeholder reveal order-first mx-auto aspect-[4/5] w-full max-w-[280px] sm:max-w-sm md:order-none">Ảnh chuyên gia</div>
       </div>
     </section>
 
@@ -313,9 +313,9 @@ const desc = '2 buổi học trực tuyến qua Zoom, hoàn toàn miễn phí, c
       <div class="mx-auto max-w-6xl px-5 py-14 md:py-20">
         <h2 class="reveal display gold text-center text-[2.1rem] sm:text-[2.9rem]">Các tỉ phú nói gì về thị trường Crypto</h2>
         <div class="rule mx-auto mt-5"></div>
-        <div class="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="mt-9 grid gap-5 md:grid-cols-3">
           {quotes.map((q) => (
-            <figure class="panel reveal flex flex-col overflow-hidden">
+            <figure class="panel reveal mx-auto flex w-full max-w-sm flex-col overflow-hidden md:max-w-none">
               <img src={q.img.src} alt={q.name} loading="lazy" class={`aspect-square w-full object-cover ${q.pos}`} />
               <figcaption class="border-b border-white/15 bg-[#0a2a66]/70 px-6 py-3">
                 <div class="display text-2xl text-gold">{q.name}</div>
@@ -323,7 +323,7 @@ const desc = '2 buổi học trực tuyến qua Zoom, hoàn toàn miễn phí, c
               </figcaption>
               <div class="flex flex-1 flex-col px-6 pt-4 pb-6">
                 <span class="gold font-serif text-6xl leading-[0.7] font-bold" aria-hidden="true">“</span>
-                <blockquote class="text-lg leading-snug font-bold">{q.vi}</blockquote>
+                <blockquote class="text-lg leading-snug font-bold md:text-base lg:text-lg">{q.vi}</blockquote>
                 <p class="mt-3 text-sm text-sky italic" lang="en">“{q.en}”</p>
               </div>
             </figure>
@@ -347,14 +347,14 @@ const desc = '2 buổi học trực tuyến qua Zoom, hoàn toàn miễn phí, c
     <section id="dang-ky" class="bg-royal no-pattern overflow-hidden">
       <img src={ctaBg.src} alt="" aria-hidden="true" loading="lazy" class="pointer-events-none absolute inset-0 -z-[3] h-full w-full scale-[1.02] object-cover object-[50%_53%] blur-[1px]" />
       <div class="hero-tint pointer-events-none absolute inset-0 -z-[2]"></div>
-      <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 md:py-20 lg:grid-cols-2">
-        <div class="reveal text-center lg:text-left">
+      <div class="mx-auto grid max-w-6xl items-center gap-8 px-5 py-14 md:grid-cols-2 md:py-20">
+        <div class="reveal text-center md:text-left">
           <h2 class="display gold text-[2.1rem] sm:text-[2.9rem]">Đăng ký tham gia ngay</h2>
           <p class="mt-4 inline-block rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-[0.1em] uppercase">Buổi chia sẻ miễn phí: Giải mã đầu tư tài sản số</p>
           <p class="mt-5 text-xl font-bold">
             Chỉ 2 buổi <span class="text-gold">MIỄN PHÍ</span> cùng chuyên gia
           </p>
-          <p class="display gold mt-1 text-5xl">Trần Đăng Dũng</p>
+          <p class="display gold mt-1 text-5xl md:text-4xl lg:text-5xl">Trần Đăng Dũng</p>
           <div class="mt-6 inline-flex items-center gap-3 rounded-lg border border-[#7fb6ff]/60 bg-[#2f74cf]/45 px-4 py-3 text-left">
             <svg class="shrink-0 text-gold" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H8a2.5 2.5 0 1 1 0-5c3 0 4 5 4 5zM12 7h4a2.5 2.5 0 1 0 0-5c-3 0-4 5-4 5z" /></svg>
             <span><strong>Miễn phí 100%</strong> cho 100 người đăng ký đầu tiên</span>
