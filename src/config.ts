@@ -3,7 +3,7 @@
 // Link Web App của Google Apps Script (xem google-sheet/Code.gs).
 // Để trống = chế độ xem thử: form vẫn chuyển sang trang cảm ơn nhưng KHÔNG lưu lead.
 export const SHEET_ENDPOINT =
-  "https://script.google.com/macros/s/AKfycbzYBSboAspioQaPjyaezvKK5DOMYJbiofsa2rg33AKrw0wpurviTG6mHajiCHbPNCRS4A/exec";
+  "https://script.google.com/macros/s/AKfycbxGspFHy041qPSpVKown2PylFCsFrsK66YQKPRw61v9BX-a_G10QtPx8MzneYKFviF8/exec";
 
 export const EVENT_DATE_TEXT = "4-5/1/2027";
 export const EVENT_TIME_TEXT = "20:00 – 21:30";
