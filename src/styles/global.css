@@ -98,14 +98,14 @@ body {
   cursor: pointer;
   box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.55);
   transition: filter 0.2s;
-  animation: pulse 1.2s ease-in-out infinite;
+  animation: cta-zoom 1s ease-in-out infinite;
 }
 .btn:hover {
   filter: brightness(1.08);
 }
-@keyframes pulse {
+@keyframes cta-zoom {
   0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.06); }
+  50% { transform: scale(1.12); }
 }
 .btn:disabled {
   opacity: 0.65;
@@ -206,7 +206,6 @@ button:focus-visible {
     transition: none;
   }
   .coin,
-  .btn,
   .expert-ring-2 {
     animation: none;
   }
