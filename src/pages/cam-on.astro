@@ -1,0 +1,44 @@
+---
+import '../styles/global.css';
+import { ZALO_GROUP_LINK, ZALO_QR_IMAGE, CARE_TEAM } from '../config';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Đăng ký thành công – Giải mã đầu tư Tài sản số</title>
+    <meta name="theme-color" content="#0b2f73" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Roboto+Condensed:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main class="bg-royal flex min-h-screen items-center px-4 py-10">
+      <div class="form-card mx-auto w-full max-w-2xl px-6 py-9 text-center sm:px-10">
+        <h1 class="text-xl leading-snug font-extrabold text-[#d9822b] uppercase sm:text-2xl">
+          Chúc mừng anh chị đã đăng ký thành công Zoom online
+          <span class="mt-1 block text-[#d93025] underline underline-offset-4">"Giải mã đầu tư tài sản số"</span>
+        </h1>
+        <p class="mt-5">Đội ngũ chuyên viên chăm sóc của {CARE_TEAM} sẽ gọi điện hướng dẫn anh chị tham gia lớp học</p>
+        <p class="mt-2">Anh chị ấn vào nút dưới đây để tham gia nhóm lớp học nhận thông tin về lịch học và link zoom</p>
+
+        {ZALO_QR_IMAGE ? (
+          <img src={`${base}${ZALO_QR_IMAGE}`} alt="Mã QR nhóm Zalo lớp học" class="mx-auto mt-7 h-52 w-52" />
+        ) : (
+          <div class="mx-auto mt-7 flex h-52 w-52 items-center justify-center rounded-lg border-2 border-dashed border-line bg-sand text-sm text-mute">Mã QR nhóm Zalo</div>
+        )}
+        <p class="mt-2 text-xs text-mute">Mở Zalo, bấm quét QR để quét và xem trên điện thoại</p>
+
+        <a href={ZALO_GROUP_LINK || '#'} target={ZALO_GROUP_LINK ? '_blank' : undefined} rel="noopener" class="mt-6 inline-flex min-h-[56px] w-full max-w-md items-center justify-center rounded bg-[#2f66e0] px-6 text-xl font-bold text-white transition hover:brightness-110">Tham Gia Nhóm Lớp Học</a>
+        <p class="mt-6 text-sm"><a href={`${base}/`} class="text-royal underline">Quay lại trang chính</a></p>
+      </div>
+    </main>
+  </body>
+</html>
