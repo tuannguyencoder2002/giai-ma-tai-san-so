@@ -6,9 +6,9 @@ import InfoBar from '../components/InfoBar.astro';
 import imgMusk from '../assets/people/elon-musk.jpg';
 import imgSaylor from '../assets/people/michael-saylor.png';
 import imgTrump from '../assets/people/donald-trump.jpg';
-// Ảnh tạm lấy từ trang mẫu — thay bằng ảnh chuyên gia Trần Đăng Dũng trước khi chạy thật.
-import expertStanding from '../assets/temp/expert-standing.png';
-import expertSitting from '../assets/temp/expert-sitting.png';
+import { Image } from 'astro:assets';
+import expertImg from '../assets/expert.png';
+import logo from '../assets/logo-vic-capital.png';
 import { SHEET_ENDPOINT, EVENT_DATE_TEXT, COUNTDOWN_HOURS, SLOTS_TEXT } from '../config';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -16,6 +16,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const reasons = [
   {
     title: 'Hành trình hơn 15 năm phát triển của thị trường tài sản số',
+    icon: '<path d="M3 21h18M4 17l5-5 4 3 7-8"/><path d="M16 7h4v4"/><circle cx="6.500" cy="6" r="3.500"/><path d="M6.500 4.500v3"/>',
     body: [
       'Từ một lĩnh vực công nghệ mới mẻ, thị trường Tài sản số (Crypto) đã trải qua hơn 15 năm phát triển, không ngừng mở rộng về quy mô và mức độ ứng dụng trên toàn cầu.',
       'Trong đó, Bitcoin là tài sản tiên phong và đại diện tiêu biểu của thị trường, trải qua nhiều chu kỳ tăng trưởng để trở thành một trong những tài sản được quan tâm nhất thế giới.',
@@ -23,6 +24,7 @@ const reasons = [
   },
   {
     title: 'Dòng vốn tổ chức đang quan tâm đến tài sản số',
+    icon: '<path d="M3 21h18M4 18h16M12 3 3 8v2h18V8zM6 10v8M10 10v8M14 10v8M18 10v8"/><circle cx="12" cy="6.700" r=".6"/>',
     body: [
       'BlackRock, Fidelity, JPMorgan và nhiều tổ chức tài chính lớn đang nghiên cứu, phát triển hoặc cung cấp các sản phẩm và dịch vụ liên quan đến tài sản số.',
       'Điều này cho thấy thị trường đang có những bước phát triển đáng chú ý, dù vẫn còn nhiều biến động và thách thức.',
@@ -30,6 +32,7 @@ const reasons = [
   },
   {
     title: 'Blockchain – Nền tảng của một nền kinh tế mới',
+    icon: '<rect x="9" y="2.500" width="6" height="6" rx="1"/><rect x="2.500" y="15.500" width="6" height="6" rx="1"/><rect x="15.500" y="15.500" width="6" height="6" rx="1"/><path d="M12 8.500V12M5.500 15.500V12h13v3.500"/>',
     body: [
       'Blockchain không chỉ đơn thuần là công nghệ đứng sau Bitcoin.',
       'Công nghệ này đang được nghiên cứu và ứng dụng trong thanh toán, tài chính phi tập trung, mã hoá tài sản thực, quản lý dữ liệu và nhiều lĩnh vực khác.',
@@ -37,6 +40,7 @@ const reasons = [
   },
   {
     title: 'Hành lang pháp lý đang dần hình thành',
+    icon: '<path d="M11 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v3"/><path d="M14 3v5h5M9 12h5M9 16h2"/><circle cx="17" cy="17" r="4"/><path d="m15.300 17 1.200 1.200 2.200-2.400"/>',
     body: [
       'Nhiều quốc gia đang xây dựng các quy định quản lý tài sản số nhằm tạo ra môi trường minh bạch và có kiểm soát hơn.',
       'Việt Nam đã chính thức công nhận và hợp pháp hóa tài sản số (bao gồm tài sản mã hóa) từ ngày 01/01/2026 theo Luật Công nghiệp công nghệ số.',
@@ -69,10 +73,10 @@ const lessons = [
 
 const bio = [
   'Doanh nhân, nhà đầu tư với gần 10 năm kinh nghiệm trong lĩnh vực đầu tư Tài sản số (Crypto).',
-  'Trong hành trình đầu tư của mình, tôi đã từng đạt mức tăng trưởng tài khoản lên đến hơn 50 lần. Quan trọng hơn, trong suốt hành trình đó – dù thị trường trải qua nhiều biến động lớn – vẫn luôn duy trì được nguyên tắc quản lý vốn chặt chẽ và không ngừng gia tăng tài sản.',
-  'Trải qua nhiều giai đoạn tăng trưởng và điều chỉnh, tôi nhận ra rằng: Cơ hội trên thị trường luôn tồn tại, nhưng chỉ những người có kiến thức, phương pháp và kỷ luật mới có thể chủ động nắm bắt cơ hội một cách hiệu quả.',
-  'Thông qua khóa học này, tôi hướng đến mục tiêu phổ cập kiến thức đầu tư Tài sản số một cách bài bản, giúp cộng đồng hiểu rõ hơn về thị trường và tự tin hơn trong các quyết định đầu tư.',
-  'Tôi tin rằng Tài sản số sẽ là một trong những xu hướng quan trọng của nền kinh tế tương lai, đồng thời mở ra những cơ hội đáng để chúng ta nghiêm túc tìm hiểu và chuẩn bị ngay từ hôm nay.',
+  'Trong hành trình đầu tư của mình, tôi đã từng đạt mức tăng trưởng tài khoản lên đến <b>hơn 50 lần</b>. Quan trọng hơn, trong suốt hành trình đó – dù thị trường trải qua nhiều biến động lớn – vẫn luôn duy trì được nguyên tắc <b>quản lý vốn chặt chẽ</b> và không ngừng <b>gia tăng tài sản.</b>',
+  'Trải qua nhiều giai đoạn tăng trưởng và điều chỉnh, tôi nhận ra rằng: Cơ hội trên thị trường luôn tồn tại, nhưng chỉ những người có <b>kiến thức, phương pháp và kỷ luật</b> mới có thể chủ động nắm bắt cơ hội một cách hiệu quả.',
+  'Thông qua khóa học này, tôi hướng đến mục tiêu <b>phổ cập kiến thức đầu tư Tài sản số một cách bài bản</b>, giúp cộng đồng hiểu rõ hơn về thị trường và tự tin hơn trong các quyết định đầu tư.',
+  'Tôi tin rằng <b>Tài sản số sẽ là một trong những xu hướng quan trọng của nền kinh tế tương lai</b>, đồng thời mở ra những cơ hội đáng để chúng ta nghiêm túc tìm hiểu và chuẩn bị ngay từ hôm nay.',
 ];
 
 // Nội dung theo bản khách gửi.
@@ -129,11 +133,21 @@ const desc = '2 buổi học trực tuyến qua Zoom, hoàn toàn miễn phí, c
     />
   </head>
   <body data-endpoint={SHEET_ENDPOINT} data-hours={COUNTDOWN_HOURS} data-thanks={`${base}/cam-on/`} class="pb-24">
-    <!-- Dòng thông báo đầu trang -->
-    <div class="bg-white px-4 py-3 text-center text-[0.95rem] leading-snug font-semibold text-ink sm:text-base">
+    <!-- Thanh trắng đầu trang, ghim cố định -->
+    <header class="sticky top-0 z-50 bg-white shadow-[0_4px_18px_-6px_rgba(0,0,0,0.45)]">
+      <div class="mx-auto flex max-w-6xl items-center gap-3 px-4 py-1.5">
+        <a href="#top" class="shrink-0"><img src={logo.src} alt="VIC Capital" width={logo.width} height={logo.height} class="h-12 w-auto sm:h-14" /></a>
+        <p class="hidden flex-1 text-center leading-snug font-semibold text-ink sm:block md:text-lg">
+          Số lượng có hạn! <strong class="font-extrabold text-[#d99a06]">MIỄN PHÍ</strong> cho{' '}
+          <strong class="font-extrabold text-[#d99a06]">100 người</strong> đăng ký đầu tiên!
+        </p>
+        <a href="#dang-ky" class="btn ml-auto shrink-0 px-5 text-[0.95rem] sm:px-7 sm:text-base" style="min-height:44px">Đăng ký MIỄN PHÍ</a>
+      </div>
+    </header>
+    <p class="bg-white px-4 pb-2 text-center text-sm leading-snug font-semibold text-ink sm:hidden">
       Số lượng có hạn! <strong class="font-extrabold text-[#d99a06]">MIỄN PHÍ</strong> cho{' '}
       <strong class="font-extrabold text-[#d99a06]">100 người</strong> đăng ký đầu tiên!
-    </div>
+    </p>
 
     <!-- Hero -->
     <section id="top" class="bg-royal no-pattern overflow-hidden">
@@ -158,11 +172,8 @@ const desc = '2 buổi học trực tuyến qua Zoom, hoàn toàn miễn phí, c
             Chỉ với 2 buổi học trực tuyến qua Zoom, hoàn toàn <strong class="font-bold text-gold">MIỄN PHÍ</strong>, cùng{' '}
             <strong class="font-bold text-gold">chuyên gia Trần Đăng Dũng</strong> – 10 năm kinh nghiệm thực chiến trên thị trường.
           </p>
-          <p class="mt-2 max-w-xl text-sky">
-            Khám phá bí quyết 3 bước giúp chúng ta tìm kiếm cơ hội X3–5 lần tài sản qua các mùa sóng tăng trưởng.
-          </p>
-          <p class="mt-2 max-w-xl font-semibold">
-            Học để hiểu thị trường – Có phương pháp để nắm bắt cơ hội – Chủ động trước mỗi chu kỳ đầu tư.
+          <p class="mt-3 max-w-xl text-lg font-bold">
+            Khám phá bí quyết 3 bước giúp chúng ta tìm kiếm cơ hội <span class="whitespace-nowrap text-gold">X3–5 lần</span> tài sản qua các mùa sóng tăng trưởng.
           </p>
 
           <div class="mt-6 inline-flex items-center gap-3 rounded-lg border border-[#7fb6ff]/60 bg-[#2f74cf]/45 px-4 py-3 font-bold uppercase">
@@ -173,22 +184,27 @@ const desc = '2 buổi học trực tuyến qua Zoom, hoàn toàn miễn phí, c
           <div class="mt-6"><InfoBar /></div>
 
           <div class="mt-8 text-center sm:text-left">
-            <a href="#dang-ky" class="btn btn-pulse px-12 text-xl" style="min-height:62px">Đăng ký MIỄN PHÍ</a>
+            <a href="#dang-ky" class="btn px-12 text-xl" style="min-height:62px">Đăng ký MIỄN PHÍ</a>
           </div>
         </div>
 
         <!-- Ảnh chuyên gia + đếm ngược -->
-        <div class="relative mx-auto w-full max-w-[300px] sm:max-w-[400px]">
-          <svg class="coin top-6 -left-6" style="--r:-24deg" width="60" height="60" viewBox="0 0 100 100" aria-hidden="true">
-            <defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1a6" /><stop offset=".5" stop-color="#f5bd22" /><stop offset="1" stop-color="#b97d05" /></linearGradient></defs>
-            <circle cx="50" cy="50" r="46" fill="url(#cg)" /><circle cx="50" cy="50" r="36" fill="none" stroke="#a36c00" stroke-opacity=".55" stroke-width="3" />
-            <text x="50" y="66" text-anchor="middle" font-size="46" font-weight="800" fill="#8a5a00" fill-opacity=".8" font-family="Arial, sans-serif">₿</text>
-          </svg>
-          <svg class="coin right-0 bottom-52" style="--r:20deg; animation-delay:-2.5s" width="46" height="46" viewBox="0 0 100 100" aria-hidden="true">
-            <circle cx="50" cy="50" r="46" fill="url(#cg)" /><circle cx="50" cy="50" r="36" fill="none" stroke="#a36c00" stroke-opacity=".55" stroke-width="3" />
-            <text x="50" y="66" text-anchor="middle" font-size="46" font-weight="800" fill="#8a5a00" fill-opacity=".8" font-family="Arial, sans-serif">₿</text>
-          </svg>
-          <img src={expertStanding.src} alt="Chuyên gia" width={expertStanding.width} height={expertStanding.height} class="mx-auto h-auto w-[82%] drop-shadow-[0_20px_30px_rgba(0,0,0,0.45)] md:w-full" />
+        <div class="relative mx-auto w-full max-w-[320px] sm:max-w-[420px]">
+          <div class="expert-stage">
+            <div class="expert-glow"></div>
+            <div class="expert-ring"></div>
+            <div class="expert-ring expert-ring-2"></div>
+            <svg class="coin top-[14%] -left-2 z-[2]" style="--r:-24deg" width="58" height="58" viewBox="0 0 100 100" aria-hidden="true">
+              <defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1a6" /><stop offset=".5" stop-color="#f5bd22" /><stop offset="1" stop-color="#b97d05" /></linearGradient></defs>
+              <circle cx="50" cy="50" r="46" fill="url(#cg)" /><circle cx="50" cy="50" r="36" fill="none" stroke="#a36c00" stroke-opacity=".55" stroke-width="3" />
+              <text x="50" y="66" text-anchor="middle" font-size="46" font-weight="800" fill="#8a5a00" fill-opacity=".8" font-family="Arial, sans-serif">₿</text>
+            </svg>
+            <svg class="coin right-0 bottom-[22%] z-[2]" style="--r:20deg; animation-delay:-2.5s" width="46" height="46" viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="50" r="46" fill="url(#cg)" /><circle cx="50" cy="50" r="36" fill="none" stroke="#a36c00" stroke-opacity=".55" stroke-width="3" />
+              <text x="50" y="66" text-anchor="middle" font-size="46" font-weight="800" fill="#8a5a00" fill-opacity=".8" font-family="Arial, sans-serif">₿</text>
+            </svg>
+            <Image src={expertImg} alt="Chuyên gia Trần Đăng Dũng" width={760} format="webp" quality={82} loading="eager" class="expert-cut" />
+          </div>
           <div class="text-center">
             <p class="text-lg leading-tight font-bold uppercase">Số lượng tham gia có hạn,</p>
             <p class="text-lg text-sky">{SLOTS_TEXT}</p>
@@ -225,8 +241,11 @@ const desc = '2 buổi học trực tuyến qua Zoom, hoàn toàn miễn phí, c
           {reasons.map((r, i) => (
             <article class="panel reveal flex gap-5 p-6 sm:p-7">
               <div class="display flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-[#ffe57e] to-[#c98f0b] text-xl text-deep shadow-lg">{i + 1}</div>
-              <div>
-                <h3 class="display text-2xl text-gold">{r.title}</h3>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-start justify-between gap-4">
+                  <h3 class="display text-2xl text-gold">{r.title}</h3>
+                  <svg class="shrink-0 text-gold" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={r.icon} />
+                </div>
                 {r.body.map((p) => <p class="mt-3 text-[0.95rem] text-sky">{p}</p>)}
               </div>
             </article>
@@ -262,19 +281,27 @@ const desc = '2 buổi học trực tuyến qua Zoom, hoàn toàn miễn phí, c
 
     <!-- Chuyên gia -->
     <section class="bg-deep">
-      <div class="mx-auto grid max-w-6xl items-center gap-8 px-5 py-14 md:grid-cols-[1.15fr_0.85fr] md:gap-10 md:py-20">
-        <div class="reveal">
-          <p class="text-xs font-semibold tracking-[0.12em] text-sky uppercase">Người trực tiếp đào tạo</p>
-          <h2 class="display gold mt-1 text-4xl sm:text-5xl">Chuyên gia Trần Đăng Dũng</h2>
-          <p class="mt-1 text-xl font-bold">Founder VIC Capital</p>
-          <div class="rule mt-5"></div>
-          <p class="mt-5 text-lg font-bold">{bio[0]}</p>
-          <div class="mt-4 space-y-3 text-[0.97rem] text-sky">
-            {bio.slice(1).map((p) => <p>{p}</p>)}
+      <div class="mx-auto max-w-6xl px-5 py-14 md:py-20">
+        <h2 class="reveal display gold text-center text-[2.1rem] sm:text-[2.9rem]">Người trực tiếp đào tạo</h2>
+        <div class="rule mx-auto mt-5"></div>
+        <div class="mt-10 grid items-center gap-8 md:grid-cols-[1.15fr_0.85fr] md:gap-12">
+          <div class="reveal">
+            <h3 class="display text-3xl sm:text-4xl">Chuyên gia Trần Đăng Dũng</h3>
+            <p class="mt-1 text-xl font-bold text-gold">Founder VIC Capital</p>
+            <p class="mt-5 text-lg font-bold">{bio[0]}</p>
+            <div class="bio mt-4 space-y-3 text-[0.97rem] text-sky">
+              {bio.slice(1).map((p) => <p set:html={p} />)}
+            </div>
+            <a href="#dang-ky" class="btn mt-7 px-9">Tham gia MIỄN PHÍ ngay</a>
           </div>
-          <a href="#dang-ky" class="btn mt-7 px-9">Tham gia MIỄN PHÍ ngay</a>
+          <div class="expert-card reveal order-first mx-auto w-full max-w-[340px] md:order-none md:max-w-none">
+            <Image src={expertImg} alt="Chuyên gia Trần Đăng Dũng" width={760} format="webp" quality={82} class="expert-card-img" />
+            <div class="expert-plate">
+              <p class="display text-2xl text-gold">Trần Đăng Dũng</p>
+              <p class="text-sm font-semibold">Founder VIC Capital</p>
+            </div>
+          </div>
         </div>
-        <img src={expertSitting.src} alt="Chuyên gia" loading="lazy" width={expertSitting.width} height={expertSitting.height} class="reveal order-first mx-auto h-auto w-full max-w-[300px] sm:max-w-sm md:order-none md:max-w-none" />
       </div>
     </section>
 
@@ -340,8 +367,7 @@ const desc = '2 buổi học trực tuyến qua Zoom, hoàn toàn miễn phí, c
 
     <!-- Đăng ký -->
     <section id="dang-ky" class="bg-royal overflow-hidden">
-      <div class="mx-auto grid max-w-6xl items-center gap-8 px-5 py-14 md:grid-cols-2 md:py-20 lg:grid-cols-[0.7fr_1.35fr_0.95fr] lg:gap-5">
-        <img src={expertSitting.src} alt="Chuyên gia" loading="lazy" width={expertSitting.width} height={expertSitting.height} class="reveal mx-auto hidden h-auto w-full lg:block lg:scale-125" />
+      <div class="mx-auto grid max-w-6xl items-center gap-8 px-5 py-14 md:grid-cols-2 md:py-20 lg:gap-12">
         <div class="reveal text-center">
           <h2 class="display gold text-[2.1rem] sm:text-[2.6rem]">Đăng ký tham gia ngay</h2>
           <p class="mt-3 inline-block rounded-full border border-white/25 bg-[#0a2a66]/80 px-4 py-1.5 text-xs font-bold tracking-[0.06em] uppercase sm:text-sm">Buổi chia sẻ miễn phí: Giải mã đầu tư tài sản số</p>
@@ -355,7 +381,7 @@ const desc = '2 buổi học trực tuyến qua Zoom, hoàn toàn miễn phí, c
           </div>
           <div class="mt-6"><InfoBar center /></div>
         </div>
-        <div class="reveal md:col-span-2 lg:col-span-1">
+        <div class="reveal">
           <p class="display text-center text-2xl">Số lượng tham gia có hạn</p>
           <p class="mt-1 text-center text-sm text-sky">Điền thông tin để giữ chỗ và nhận link Zoom buổi học.</p>
           <div class="form-card mx-auto mt-4 max-w-md p-6 sm:p-7">
@@ -378,13 +404,13 @@ const desc = '2 buổi học trực tuyến qua Zoom, hoàn toàn miễn phí, c
           bạn. Chúng tôi chỉ cam kết rằng sẽ hỗ trợ và phục vụ bạn tốt nhất để bạn đạt kết quả mong muốn.
         </p>
         <p class="mt-3">© 2026 Giải mã đầu tư Tài sản số</p>
-        <p class="mt-2 text-[11px] text-sky/60">Ảnh: Elon Musk — Gage Skidmore (CC BY-SA 4.0); Michael Saylor — ReasonTV (CC BY 3.0); Donald Trump — Daniel Torok (phạm vi công cộng). Nguồn: Wikimedia Commons.</p>
+        <p class="mt-2 text-[11px] text-sky/60">Ảnh: Elon Musk — Gage Skidmore (CC BY-SA 4.0); Michael Saylor — ReasonTV (CC BY 3.0); Donald Trump — Shealah Craighead/Nhà Trắng (phạm vi công cộng). Nguồn: Wikimedia Commons.</p>
       </div>
     </footer>
 
     <!-- Nút đăng ký ghim giữa đáy màn hình, hiện suốt trang -->
     <div class="pointer-events-none fixed inset-x-0 bottom-4 z-40 flex justify-center px-4">
-      <a href="#dang-ky" class="btn btn-pulse pointer-events-auto px-10 text-lg">Đăng ký MIỄN PHÍ</a>
+      <a href="#dang-ky" class="btn pointer-events-auto px-10 text-lg">Đăng ký MIỄN PHÍ</a>
     </div>
 
     <script>
@@ -452,7 +478,10 @@ const desc = '2 buổi học trực tuyến qua Zoom, hoàn toàn miễn phí, c
 
           try {
             // Apps Script không trả CORS nên gửi kiểu no-cors: gửi được là coi như xong.
-            if (endpoint) await fetch(endpoint, { method: 'POST', mode: 'no-cors', body });
+            // Gửi nền (không chờ Google trả lời) để chuyển trang ngay, trình duyệt vẫn gửi nốt sau khi rời trang.
+            if (endpoint && !(navigator.sendBeacon && navigator.sendBeacon(endpoint, body))) {
+              fetch(endpoint, { method: 'POST', mode: 'no-cors', body, keepalive: true }).catch(() => {});
+            }
             location.href = document.body.dataset.thanks || '/cam-on/';
           } catch {
             btn.disabled = false;

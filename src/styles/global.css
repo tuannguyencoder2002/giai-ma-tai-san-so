@@ -17,7 +17,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 1.5rem;
+  scroll-padding-top: 5.5rem;
 }
 
 body {
@@ -97,29 +97,20 @@ body {
   font-weight: 800;
   cursor: pointer;
   box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.55);
-  transition: transform 0.2s, filter 0.2s;
+  transition: filter 0.2s;
+  animation: pulse 1.2s ease-in-out infinite;
 }
 .btn:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.07);
-}
-.btn:active {
-  transform: translateY(0);
+  filter: brightness(1.08);
 }
 @keyframes pulse {
   0%, 100% { transform: scale(1); }
   50% { transform: scale(1.06); }
 }
-.btn-pulse {
-  animation: pulse 1.2s ease-in-out infinite;
-}
-.btn-pulse:hover {
-  transform: none;
-}
 .btn:disabled {
   opacity: 0.65;
   cursor: wait;
-  transform: none;
+  animation: none;
 }
 
 a:focus-visible,
@@ -215,7 +206,8 @@ button:focus-visible {
     transition: none;
   }
   .coin,
-  .btn-pulse {
+  .btn,
+  .expert-ring-2 {
     animation: none;
   }
   html {
@@ -231,4 +223,95 @@ button:focus-visible {
 }
 .no-pattern::before {
   display: none;
+}
+
+/* Chữ nhấn trong phần giới thiệu chuyên gia */
+.bio b {
+  color: var(--color-gold);
+  font-weight: 700;
+}
+
+/* Ảnh chuyên gia ở đầu trang: quầng sáng + vòng tròn phía sau, chân ảnh mờ dần vào nền */
+.expert-stage {
+  position: relative;
+  isolation: isolate;
+}
+.expert-glow {
+  position: absolute;
+  z-index: -2;
+  left: 50%;
+  top: 6%;
+  width: 104%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(120, 200, 255, 0.85) 0%, rgba(52, 140, 245, 0.55) 38%, rgba(20, 90, 200, 0.18) 62%, transparent 72%);
+}
+.expert-ring {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 11%;
+  width: 92%;
+  aspect-ratio: 1;
+  margin-left: -46%;
+  border-radius: 50%;
+  border: 2px solid rgba(247, 193, 45, 0.7);
+  box-shadow: 0 0 34px rgba(247, 193, 45, 0.28), inset 0 0 44px rgba(120, 200, 255, 0.35);
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.expert-ring-2 {
+  top: 5.5%;
+  width: 104%;
+  margin-left: -52%;
+  border: 1.5px dashed rgba(255, 255, 255, 0.32);
+  box-shadow: none;
+  animation: spin 60s linear infinite;
+}
+.expert-cut {
+  display: block;
+  width: 92%;
+  height: auto;
+  margin: 0 auto;
+  filter: drop-shadow(0 22px 26px rgba(2, 12, 40, 0.6)) contrast(1.05) saturate(1.06);
+  -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 99%);
+  mask-image: linear-gradient(180deg, #000 78%, transparent 99%);
+}
+
+/* Khung ảnh chuyên gia ở phần giới thiệu */
+.expert-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 2px solid rgba(247, 193, 45, 0.75);
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 30%, rgba(120, 200, 255, 0.8), transparent 70%),
+    linear-gradient(165deg, #2f80e0 0%, #0f4aa6 50%, #07225a 100%);
+  box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.8), 0 0 0 6px rgba(247, 193, 45, 0.1);
+  padding-top: 1.5rem;
+}
+.expert-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1.5px);
+  background-size: 14px 14px;
+  mask-image: linear-gradient(180deg, #000, transparent 70%);
+}
+.expert-card-img {
+  position: relative;
+  display: block;
+  width: 88%;
+  height: auto;
+  margin: 0 auto;
+  filter: drop-shadow(0 14px 22px rgba(2, 12, 40, 0.55)) contrast(1.05) saturate(1.06);
+}
+.expert-plate {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 3.2rem 1.25rem 1rem;
+  text-align: center;
+  background: linear-gradient(180deg, transparent, rgba(4, 21, 58, 0.92) 55%);
 }
