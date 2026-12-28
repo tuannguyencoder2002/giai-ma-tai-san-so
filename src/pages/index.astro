@@ -393,13 +393,12 @@ const desc = '2 buổi học trực tuyến qua Zoom miễn phí cùng chuyên g
       <div class="mx-auto max-w-6xl px-5 py-11 md:py-20">
         <h2 class="reveal display gold text-center text-[2.1rem] sm:text-[2.9rem]">Feedback của các học viên</h2>
         <div class="rule mx-auto mt-5"></div>
-        <!-- Điện thoại: vuốt ngang để xem; màn hình rộng: hai ảnh cạnh nhau -->
-        <div class="-mx-5 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-3 sm:mx-0 sm:justify-center sm:gap-7 sm:overflow-visible sm:px-0 sm:pb-0">
+        <!-- Điện thoại: hai ảnh xếp dọc, vừa bề ngang màn hình; màn hình rộng: hai ảnh cạnh nhau -->
+        <div class="mt-8 flex flex-col items-center gap-5 sm:flex-row sm:justify-center sm:gap-7">
           {feedback.map((f, i) => (
-            <Image src={f} alt={`Tin nhắn phản hồi của học viên ${i + 1}`} width={720} format="webp" quality={80} loading="lazy" class="h-auto w-[78%] shrink-0 snap-center rounded-2xl border border-white/25 shadow-2xl sm:w-[300px] lg:w-[340px]" />
+            <Image src={f} alt={`Tin nhắn phản hồi của học viên ${i + 1}`} width={720} format="webp" quality={80} loading="lazy" class="h-auto w-full max-w-[340px] rounded-2xl border border-white/25 shadow-2xl sm:w-[300px] lg:w-[340px]" />
           ))}
         </div>
-        <p class="mt-2 text-center text-xs text-sky/80 sm:hidden">Vuốt ngang để xem thêm</p>
       </div>
     </section>
 
