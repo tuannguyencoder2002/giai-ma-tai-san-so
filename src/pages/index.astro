@@ -185,9 +185,9 @@ const desc = '2 buổi học trực tuyến qua Zoom miễn phí cùng chuyên g
             </p>
           </div>
           <div class="order-4 md:mt-6">
-            <div class="inline-flex items-center gap-3 rounded-lg border border-[#7fb6ff]/60 bg-[#2f74cf]/45 px-4 py-3 text-left font-bold uppercase">
+            <div class="gift-box font-bold uppercase">
               <svg class="shrink-0 text-gold" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H8a2.5 2.5 0 1 1 0-5c3 0 4 5 4 5zM12 7h4a2.5 2.5 0 1 0 0-5c-3 0-4 5-4 5z" /></svg>
-              <span class="[text-wrap:balance]"><span class="text-gold">Miễn phí 100%</span> cho <span class="text-gold">100 người</span> đăng ký đầu tiên</span>
+              <span><span class="text-gold">Miễn phí 100%</span> cho <span class="text-gold">100<br class="xl:hidden" /> người</span> đăng ký đầu tiên</span>
             </div>
             <div class="mt-5"><InfoBar center /></div>
           </div>
@@ -277,7 +277,7 @@ const desc = '2 buổi học trực tuyến qua Zoom miễn phí cùng chuyên g
               </div>
               <div class="px-3 py-3 text-[0.8rem] leading-normal sm:px-5 sm:py-5 sm:text-base sm:leading-relaxed lg:text-[0.92rem]">
                 {l.sub && <p class="font-bold text-royal">{l.sub}</p>}
-                <p class={l.sub ? 'mt-2 text-mute' : 'text-mute'}>{l.body}</p>
+                <p class={l.sub ? 'mt-2 text-[#14171c]' : 'text-[#14171c]'}>{l.body}</p>
               </div>
             </article>
           ))}
@@ -295,8 +295,8 @@ const desc = '2 buổi học trực tuyến qua Zoom miễn phí cùng chuyên g
           <div class="reveal">
             <h3 class="display text-3xl sm:text-4xl">Chuyên gia Trần Đăng Dũng</h3>
             <p class="mt-1 text-xl font-bold text-gold">Founder VIC Capital</p>
-            <p class="mt-5 text-lg font-bold">{bio[0]}</p>
-            <div class="bio mt-4 space-y-3 text-[0.97rem] text-sky">
+            <p class="mt-5 indent-7 text-lg font-bold">{bio[0]}</p>
+            <div class="bio mt-4 space-y-3 indent-7 text-[0.97rem] text-sky">
               {bio.slice(1).map((p) => <p set:html={p} />)}
             </div>
             <a href="#dang-ky" class="btn mt-7 px-6 whitespace-nowrap min-[360px]:px-9">Tham gia MIỄN PHÍ ngay</a>
@@ -412,9 +412,9 @@ const desc = '2 buổi học trực tuyến qua Zoom miễn phí cùng chuyên g
             Chỉ 2 buổi <span class="text-gold">MIỄN PHÍ</span> cùng chuyên gia
           </p>
           <p class="display gold text-[2.3rem] sm:text-5xl md:text-4xl lg:text-5xl">Trần Đăng Dũng</p>
-          <div class="mt-5 inline-flex items-center gap-3 rounded-lg border border-[#7fb6ff]/60 bg-[#2f74cf]/45 px-4 py-3 text-left">
+          <div class="gift-box mt-5">
             <svg class="shrink-0 text-gold" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H8a2.5 2.5 0 1 1 0-5c3 0 4 5 4 5zM12 7h4a2.5 2.5 0 1 0 0-5c-3 0-4 5-4 5z" /></svg>
-            <span class="[text-wrap:balance]"><strong>Miễn phí 100%</strong> cho 100 người đăng ký đầu tiên</span>
+            <span><strong>Miễn phí 100%</strong> cho 100<br class="xl:hidden" /> người đăng ký đầu tiên</span>
           </div>
           <div class="mt-6"><InfoBar center /></div>
         </div>
@@ -480,10 +480,18 @@ const desc = '2 buổi học trực tuyến qua Zoom miễn phí cùng chuyên g
       );
       document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
-      // Nút ghim đáy tạm ẩn khi khung đăng ký đang trong màn hình, để không che ô nhập
+      // Nút ghim đáy tạm ẩn khi trên màn hình đã có sẵn một nút đăng ký khác hoặc khung đăng ký,
+      // để không bao giờ có hai nút chồng lên nhau và không che ô nhập
       const stickyCta = document.getElementById('sticky-cta')!;
-      new IntersectionObserver((es) => es.forEach((e) => stickyCta.classList.toggle('off', e.isIntersecting)), { rootMargin: '0px 0px -60px 0px' })
-        .observe(document.getElementById('form-card')!);
+      const inView = new Set<Element>();
+      const ctaIo = new IntersectionObserver(
+        (es) => {
+          es.forEach((e) => (e.isIntersecting ? inView.add(e.target) : inView.delete(e.target)));
+          stickyCta.classList.toggle('off', inView.size > 0);
+        },
+        { rootMargin: '-56px 0px 0px 0px' },
+      );
+      document.querySelectorAll('section a.btn, #form-card').forEach((el) => ctaIo.observe(el));
 
       // Form
       const endpoint = document.body.dataset.endpoint || '';

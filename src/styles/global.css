@@ -126,6 +126,31 @@ button:focus-visible {
   box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.6);
 }
 
+/* Ô "Miễn phí 100%": ôm sát nội dung để luôn nằm cân giữa */
+.gift-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  border: 1px solid rgba(127, 182, 255, 0.6);
+  border-radius: 0.5rem;
+  background: rgba(47, 116, 207, 0.45);
+  padding: 0.7rem 1.1rem;
+  text-align: center;
+  line-height: 1.4;
+  white-space: nowrap;
+  font-size: 0.82rem;
+}
+@media (min-width: 360px) {
+  .gift-box {
+    font-size: 0.95rem;
+  }
+}
+@media (min-width: 640px) {
+  .gift-box {
+    font-size: 1.03rem;
+  }
+}
+
 .cd-box {
   display: flex;
   align-items: center;
