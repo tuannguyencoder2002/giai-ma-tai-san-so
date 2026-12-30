@@ -139,19 +139,15 @@ const desc = '2 buổi học trực tuyến qua Zoom miễn phí cùng chuyên g
   <body data-endpoint={SHEET_ENDPOINT} data-hours={COUNTDOWN_HOURS} data-thanks={`${base}/cam-on/`} class="pb-24">
     <!-- Thanh trắng đầu trang, ghim cố định -->
     <header class="sticky top-0 z-50 bg-white shadow-[0_4px_18px_-6px_rgba(0,0,0,0.45)]">
-      <div class="mx-auto flex max-w-6xl items-center gap-3 px-4 py-1.5">
-        <a href="#top" class="shrink-0"><img src={logo.src} alt="VIC Capital" width={logo.width} height={logo.height} class="h-12 w-auto sm:h-14" /></a>
+      <div class="mx-auto flex max-w-6xl items-center gap-3 px-4 py-1 sm:py-1.5">
+        <a href="#top" class="shrink-0"><img src={logo.src} alt="VIC Capital" width={logo.width} height={logo.height} class="h-11 w-auto sm:h-14" /></a>
         <p class="hidden flex-1 text-center leading-snug font-semibold text-ink sm:block md:text-lg">
           Số lượng có hạn! <strong class="font-extrabold text-[#d99a06]">MIỄN PHÍ</strong> cho{' '}
           <strong class="font-extrabold text-[#d99a06]">100 người</strong> đăng ký đầu tiên!
         </p>
-        <a href="#dang-ky" class="btn ml-auto shrink-0 px-5 text-[0.95rem] sm:px-7 sm:text-base" style="min-height:44px">Đăng ký MIỄN PHÍ</a>
+        <a href="#dang-ky" class="btn ml-auto shrink-0 px-5 text-[0.92rem] sm:px-7 sm:text-base" style="min-height:42px">Đăng ký MIỄN PHÍ</a>
       </div>
     </header>
-    <p class="bg-white px-4 pb-2 text-center text-sm leading-snug font-semibold text-ink sm:hidden">
-      Số lượng có hạn! <strong class="font-extrabold text-[#d99a06]">MIỄN PHÍ</strong> cho{' '}
-      <strong class="font-extrabold text-[#d99a06]">100 người</strong> đăng ký đầu tiên!
-    </p>
 
     <!-- Hero -->
     <section id="top" class="bg-royal no-pattern overflow-hidden">
@@ -277,7 +273,7 @@ const desc = '2 buổi học trực tuyến qua Zoom miễn phí cùng chuyên g
               </div>
               <div class="px-3 py-3 text-[0.8rem] leading-normal sm:px-5 sm:py-5 sm:text-base sm:leading-relaxed lg:text-[0.92rem]">
                 {l.sub && <p class="font-bold text-royal">{l.sub}</p>}
-                <p class={l.sub ? 'mt-2 font-bold text-black' : 'font-bold text-black'}>{l.body}</p>
+                <p class={l.sub ? 'mt-2 text-black' : 'text-black'}>{l.body}</p>
               </div>
             </article>
           ))}
